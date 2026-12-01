@@ -1,4 +1,4 @@
-<!-- last_updated: 2026-11-24 -->
+<!-- last_updated: 2026-12-01 -->
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
 <p align="center">
@@ -13,10 +13,9 @@
 </p>
 
 <p align="center">
-  <a href="https://play.google.com/store/apps/details?id=com.plaintxtoffice.bashpractice"><img src="https://img.shields.io/badge/release-Google%20Play-blue" alt="Android release: Google Play"></a>
-  <a href="https://apps.apple.com/app/id6837567763"><img src="https://img.shields.io/badge/release-App%20Store-blue" alt="iOS release: App Store"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Proprietary-informational" alt="License: Proprietary"></a>
-  <a href="#download"><img src="https://img.shields.io/badge/platform-Android%20%7C%20iOS-3DDC84" alt="Platforms: Android and iOS"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Proprietary-blue" alt="License: Proprietary"></a>
+  <a href="https://apps.apple.com/app/id6837567763"><img src="https://img.shields.io/badge/platform-iOS-555555" alt="Platform: iOS"></a>
+  <a href="https://play.google.com/store/apps/details?id=com.plaintxtoffice.bashpractice"><img src="https://img.shields.io/badge/platform-Android-555555" alt="Platform: Android"></a>
 </p>
 <!-- rumdl-enable MD033 MD041 -->
 
@@ -29,8 +28,7 @@ one does what takes practice. Bash Practice gives you a pocket reference of 68
 common commands and operators, from getting help and working with files to
 text processing, pipes and redirection, processes, scripting, and networking,
 along with quizzes that check what you remember. Everything works on your
-device, with no account and no shell connection needed. The app runs on
-Android phones and tablets and on iPhone and iPad.
+device, and the app does not connect to a shell.
 
 ## Features
 
@@ -57,14 +55,6 @@ Android phones and tablets and on iPhone and iPad.
 - Type examples into the emulator to see their recorded output. Nothing you
   type is run.
 - Send a bug report or feature request from inside the app.
-
-The next Android and iOS versions, in development, arrange these features in
-four tabs: **Home**, **Practice**, **Emulator**, and **Docs**. **Docs** holds
-the command list under **Commands** and the guides under **Guides**, with
-**Reset All Progress** under **About**. Pipeline rounds in those versions run
-from 1 to 14 questions, and the app remembers the length you choose. The
-versions available now use **Learn**, **Practice**, **Progress**, and **Docs**
-tabs; the [User Manual](docs/USER_MANUAL.md) lists the differences.
 
 ## App Screenshot
 
@@ -102,9 +92,7 @@ Send bug reports and feature requests to
 app, the feedback screen prepares an email to the same address, or to
 `support@plaintxtoffice.com` in version 1.1.0 and earlier. In Android 1.1.0,
 find **Send feedback** in **More options** (three dots) on any tab or under
-**About** in **Docs**. In iOS 1.1.0 it is under **About** in **Docs**. The next
-Android and iOS versions, in development, add a **Send Feedback** button to the
-**Home** tab and keep it under **About** in **Docs**.
+**About** in **Docs**. In iOS 1.1.0 it is under **About** in **Docs**.
 
 ## License
 
