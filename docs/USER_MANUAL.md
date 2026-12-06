@@ -1,9 +1,9 @@
 ---
-last_updated: 2026-11-24
-version: 6.0.0
+last_updated: 2026-12-04
+version: 6.2.0
 product_versions:
-  android: "1.1.0"
-  ios: "1.1.0"
+  android: "1.2.0"
+  ios: "1.2.0"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 ---
 
@@ -25,7 +25,7 @@ output.
 | --- | --- |
 | Platform | Android phones and tablets; iPhone and iPad |
 | Interface | Four tabs for **Home**, **Practice**, **Emulator**, and **Docs** (in development; see below) |
-| Version | 1.1.0 on Android and iOS |
+| Version | 1.2.0 on Android and iOS, which is not in Google Play or the App Store yet |
 
 <!-- Verified from: platform/android/app/build.gradle.kts [versionName, minSdk] -->
 <!-- Verified from: platform/ios/bash-practice.xcodeproj/project.pbxproj [MARKETING_VERSION, TARGETED_DEVICE_FAMILY] -->
@@ -37,8 +37,27 @@ output.
 Bash Practice does not run bash commands or connect to a shell or server. It
 checks your quiz answers on the device.
 
-<!-- Verified from: platform/android/app/src/main/res/values/strings.xml [privacy_device_body] -->
-<!-- Verified from: platform/ios/bash-practice/Views/PrivacyView.swift [PrivacyView] -->
+<!-- Verified from: dev-docs/website/privacy_page.md [Internet] -->
+
+Version 1.2.0 on Android and iOS, which is not in Google Play or the App Store
+yet, adds a paid add-on named **Premium**. It is a one-time purchase, not a
+subscription, sold through Google Play on Android and the App Store on iOS. It
+adds an Advanced pack of 32 commands in four more categories
+(**Flow Control**, **Functions & Arrays**, **Script Tools**, and
+**Jobs & Automation**), 12 more pipeline questions, and five more guides. The
+app without Premium is named **Standard**. Standard has the 68 commands and
+operators, 14 pipeline questions, and six guides described here. Premium is not
+in Google Play or the App Store yet, so it cannot be bought. See
+[Unlock Premium](#unlock-premium).
+
+<!-- Verified from: platform/ios/bash-practice/advanced-commands.json -->
+<!-- Verified from: platform/ios/bash-practice/advanced-guides.json -->
+<!-- Verified from: platform/ios/bash-practice/Practice/Pipeline.swift [PipelineLibrary.advanced] -->
+<!-- Verified from: platform/ios/bash-practice/Premium/Premium.swift [PremiumProduct, Premium] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/domain/AdvancedCommandLibrary.kt [advancedCommands] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/domain/guides/AdvancedGuideLibrary.kt [advancedGuides] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/domain/Pipeline.kt [PipelineLibrary.advanced] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/domain/Premium.kt [PremiumProduct] -->
 
 ### Interface in Development
 
@@ -83,8 +102,8 @@ choose is not kept after you close the app.
 | Internet connection | Not required to learn or practice |
 
 <!-- Verified from: platform/android/app/build.gradle.kts [minSdk = 26] -->
-<!-- Verified from: platform/android/app/src/main/AndroidManifest.xml [no permissions declared] -->
-<!-- Verified from: platform/android/app/src/main/res/values/strings.xml [privacy_device_body, privacy_services_body] -->
+<!-- Verified from: platform/android/app/build.gradle.kts [libs.billing.ktx] -->
+<!-- Verified from: dev-docs/website/privacy_page.md [Internet, Purchases] -->
 <!-- Verified from: platform/ios/bash-practice.xcodeproj/project.pbxproj [IPHONEOS_DEPLOYMENT_TARGET] -->
 
 ### Install on Android
@@ -141,7 +160,7 @@ The app has four tabs.
 | **Home** | A card that opens each of the other tabs, and **Send Feedback** |
 | **Practice** | Command quizzes and pipeline exercises |
 | **Emulator** | A prompt where you type examples to see their recorded output |
-| **Docs** | **Commands**, the searchable command library, and **Guides**, six guides with worked examples plus privacy information, feedback, **Reset All Progress**, and the app version under **About** |
+| **Docs** | **Commands**, the searchable command library, and **Guides**, six guides with worked examples plus privacy information, feedback, **Reset All Progress**, and the app version under **About**. In version 1.2.0 on Android and iOS, **About** is a third part of **Docs** instead of a section under **Guides**, and starts with **Premium** |
 
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/home/HomeTab.kt [HomeTab, homeDestinations] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/practice/PracticeScreen.kt [PracticeScreen] -->
@@ -176,7 +195,15 @@ command library and the guides. Tap a command or a guide to open it. Use the
 back button at the top left to return. On Android you can also use the system
 Back gesture, which returns to **Home** from the other tabs.
 
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/DocsScreen.kt [SegmentedControl] -->
+In version 1.2.0 on Android and iOS, the control at the top of **Docs** has
+three parts:
+**Commands**, **Guides**, and **About**. **About** holds **Unlock Premium**
+(or **Premium: Unlocked**), then **Privacy Policy** and **Send Feedback**, then
+**Reset All Progress** with the app version beneath it. **Privacy** is named
+**Privacy Policy** and opens the privacy policy in your browser.
+
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/DocsScreen.kt [SegmentedControl, DocsSegment, aboutItems] -->
+<!-- Verified from: platform/ios/bash-practice/Views/DocsView.swift [DocsSegment, AboutList] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/home/HomeTab.kt [afterBack] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/Navigation.kt [MainNavigation] -->
 <!-- Verified from: platform/ios/bash-practice/Views/DocsView.swift [Picker] -->
@@ -196,8 +223,24 @@ The library uses these categories:
 | System & Archives | `df`, `du`, `tar`, `gzip` |
 | Networking | `curl`, `ping`, `ssh`, `scp` |
 
+In version 1.2.0 on Android and iOS, Premium's Advanced pack adds four
+categories:
+
+| Category | Examples |
+| --- | --- |
+| Flow Control | `if`, `case`, `for`, `while`, `[[` |
+| Functions & Arrays | `function`, `local`, `getopts`, `declare`, `mapfile` |
+| Script Tools | `set`, `trap`, `mktemp`, `timeout`, `realpath` |
+| Jobs & Automation | `bg`, `wait`, `pgrep`, `crontab`, `rsync` |
+
+Commands such as `if` and `for` are **Shell keyword** entries: words with a
+special meaning in bash's grammar.
+
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/domain/CommandLibrary.kt [CommandLibrary.all] -->
 <!-- Verified from: platform/android/app/src/main/res/values/strings.xml [category_*] -->
+<!-- Verified from: platform/ios/bash-practice/advanced-commands.json -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/domain/Command.kt [CommandCategory, CommandKind.KEYWORD] -->
+<!-- Verified from: platform/ios/bash-practice/Views/CommandCategory+Display.swift [CommandCategory.title, CommandKind.title] -->
 
 The app follows your device's light or dark appearance.
 
@@ -221,7 +264,16 @@ To clear the search, tap **Clear search** (the X) in the field. A check mark
 next to a command means you marked it as learned. If nothing matches, the app
 says there are no results for your search.
 
+In version 1.2.0 on Android and iOS with Standard, the Advanced pack's
+categories are listed
+after the others, and their commands show a lock. Each of those categories
+ends with **Part of the Advanced pack. Tap a command to see Premium.** Tapping
+a locked command opens the **Premium** screen. With Premium, they open like
+any other command.
+
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/DocsScreen.kt [commandItems, SearchField, CommandListItem, NoResults] -->
+<!-- Verified from: platform/ios/bash-practice/Views/DocsView.swift [CommandList, LockMark] -->
+<!-- Verified from: platform/ios/bash-practice/Commands/CommandLibrary.swift [sections] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/CommandListViewModel.kt [commandSections] -->
 <!-- Verified from: platform/ios/bash-practice/Views/DocsView.swift [CommandList, CommandRow] -->
 <!-- Verified from: platform/ios/bash-practice/Theme/Components.swift [SearchField] -->
@@ -263,7 +315,7 @@ into them. Examples in the guides and in quiz feedback have the same copy
 button.
 
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/ui/Components.kt [CodeBlock] -->
-<!-- Verified from: platform/android/app/src/main/res/values/strings.xml [privacy_copy_body] -->
+<!-- Verified from: dev-docs/website/privacy_page.md [Files and clipboard] -->
 <!-- Verified from: platform/ios/bash-practice/Theme/Components.swift [CodeBlock] -->
 
 ### Mark a Command as Learned
@@ -324,6 +376,19 @@ is empty, and a note below it explains why.
 The app keeps these choices while it is open, but not after it closes.
 
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/practice/PracticeViewModel.kt [settings] -->
+
+In version 1.2.0 on Android and iOS, quizzes with Standard never ask about an
+Advanced pack
+command, and the **Practice** row offers only the ten Standard categories.
+With Premium, **All Commands** holds 100 commands and the four Advanced pack
+categories can be chosen too. With Standard, **Unlock Advanced Topics** at the
+end of the **Practice** tab opens the **Premium** screen.
+
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/practice/PracticeViewModel.kt [PracticeUiState.categories, PracticeSettings.availableWith] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/practice/PracticeScreen.kt [PracticeScreen, onUnlock] -->
+
+<!-- Verified from: platform/ios/bash-practice/Views/PracticeView.swift [commands, scopes, unlockAdvancedTopics] -->
+<!-- Verified from: platform/ios/bash-practice/Commands/Command.swift [CommandCategory.available] -->
 
 ### Answer Quiz Questions
 
@@ -415,7 +480,15 @@ Each section explains a technique and shows worked examples with their
 recorded output. Tap the copy button beside an example to put the command on
 the clipboard.
 
+In version 1.2.0 on Android and iOS, **Guides** lists the six guides, then an
+**Advanced**
+section with five more: **Writing Scripts**, **Functions and Arguments**,
+**Loops and Conditions**, **Parameter Expansion and Arrays**, and **Traps and
+Debugging**. With Standard they show a lock, and tapping one opens the
+**Premium** screen.
+
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/DocsScreen.kt [guideItems, GuideScreen] -->
+<!-- Verified from: platform/ios/bash-practice/advanced-guides.json -->
 <!-- Verified from: platform/ios/bash-practice/Views/DocsView.swift [GuideList, GuideView] -->
 <!-- Verified from: platform/ios/bash-practice/guides.json -->
 
@@ -435,7 +508,14 @@ The emulator looks up examples on the device. It never runs what you type and
 never changes files. If you enter something that is not in the command
 library, it tells you to find an example in **Docs**.
 
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/domain/PracticeTerminal.kt [reply] -->
+In version 1.2.0 on Android and iOS with Standard, entering an Advanced pack
+command, such as
+`pgrep nginx`, shows a note that the command is part of the Advanced pack and
+that Premium is unlocked under **Docs**, **About**. It does not show the
+recorded output. With Premium, the emulator answers the Advanced pack's
+examples too.
+
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/domain/PracticeTerminal.kt [reply, TerminalReply.Locked, forPremium] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/terminal/TerminalScreen.kt [TerminalScreen, TerminalTools, TerminalHistory] -->
 <!-- Verified from: platform/ios/bash-practice/Views/EmulatorView.swift [EmulatorView, EntryView] -->
 <!-- Verified from: platform/ios/bash-practice/Practice/PracticeTerminal.swift [PracticeTerminal.reply] -->
@@ -471,18 +551,73 @@ To leave early, tap **End Practice** at the top left. The app asks **End this
 practice?**; tap **End Practice** again to leave. On Android, the system Back
 gesture asks the same question.
 
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/domain/Pipeline.kt [PipelineQuizBuilder, PipelineLibrary, MIN_PIPELINE_QUESTIONS, MAX_PIPELINE_QUESTIONS, DEFAULT_PIPELINE_QUESTIONS, restoredPipelineQuestionCount] -->
+In version 1.2.0 on Android and iOS, a round with Premium has 1 to 26
+questions, because
+Premium adds 12 pipelines, such as counting the cron jobs in a crontab or
+printing the full paths of the scripts in a folder. With Standard it stays at 1
+to 14 and uses only the Standard pipelines. A saved choice above what is on
+offer is lowered to the largest number available.
+
+<!-- Verified from: platform/ios/bash-practice/Practice/Pipeline.swift [PipelineLibrary.available, PipelineSession.questionCount] -->
+
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/domain/Pipeline.kt [PipelineQuizBuilder, PipelineLibrary.available, MIN_PIPELINE_QUESTIONS, DEFAULT_PIPELINE_QUESTIONS, restoredPipelineQuestionCount] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/data/PracticePreferences.kt [PipelineQuestionCountSetting] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/practice/PracticeScreen.kt [PipelineModeOption] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/pipeline/PipelineScreen.kt [PipelineChoices, PipelineBuilder, PipelineFeedback, PipelineResults] -->
-<!-- Verified from: platform/ios/bash-practice/Practice/Pipeline.swift [PipelineSession.questionCountRange, defaultQuestionCount, questionCount] -->
+<!-- Verified from: platform/ios/bash-practice/Practice/Pipeline.swift [PipelineSession.countRange, defaultCount, questionCount] -->
 <!-- Verified from: platform/ios/bash-practice/Views/PracticeView.swift [savedPipelineCount] -->
 <!-- Verified from: platform/ios/bash-practice/Views/PipelineView.swift [questionScreen, builder, feedback, PipelineSummary] -->
 
+### Unlock Premium
+
+Premium comes with version 1.2.0 on Android and iOS, which is not in Google
+Play or the App Store yet. In that version, the **Premium** screen opens from:
+
+- **Unlock Premium** in **Docs**, **About**. Once Premium is unlocked, the row
+  reads **Premium: Unlocked** and still opens the screen.
+- A locked command or guide in **Docs**.
+- **Unlock Advanced Topics** at the end of the **Practice** tab, shown only
+  with Standard.
+
+The screen lists what the Advanced pack adds and says that Standard keeps
+everything you already have. Under **Premium**, tap **Unlock for** followed by
+the price from the App Store to buy it, or tap **Restore Purchases** to get
+back a purchase made with the same Apple Account. Tap **Done** to close the
+screen.
+
+On Android, the price comes from Google Play, and **Restore Purchases** gets
+back a purchase made with the same Google account. The screen opens inside the
+tab; tap the back button at the top left to close it.
+
+Premium stays with your Apple Account, so it returns on your other iPhones and
+iPads. It is checked each time the app opens, and if Apple refunds the
+purchase, Premium locks again. A purchase that waits for approval, such as
+Ask to Buy, shows **Your purchase is waiting for approval. Premium starts when
+it is approved.**
+
+On Android, Premium stays with your Google account, so it returns on your other
+Android devices signed in to it. It is checked when the app opens and when you
+return to it, and if Google refunds the purchase, Premium locks again. A
+purchase that waits for payment or approval, such as a cash payment or a family
+member's approval, shows **Your purchase is waiting for payment or approval.
+Premium starts when Google Play confirms it.** Real purchases, refunds, and
+waiting purchases have not been tested on Android.
+
+<!-- Verified from: platform/ios/bash-practice/Views/UnlockView.swift [UnlockView, purchaseRow] -->
+<!-- Verified from: platform/ios/bash-practice/Premium/Premium.swift [Premium.start, refresh, complete, restore, PurchaseOutcome.notice] -->
+<!-- Verified from: platform/ios/bash-practice/Views/AppTabs.swift [showsUnlock] -->
+<!-- Verified from: platform/ios/bash-practice/Views/DocsView.swift [AboutList] -->
+<!-- Verified from: platform/ios/bash-practice/Views/PracticeView.swift [unlockAdvancedTopics] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/premium/PremiumScreen.kt [PremiumScreen, PurchaseCard] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/data/PremiumAccess.kt [PremiumAccess.start, refresh, buy, restore] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/MainActivity.kt [onResume] -->
+<!-- Verified from: platform/android/app/src/main/res/values/strings.xml [premium_unlock_for, premium_restore, premium_pending, premium_not_subscription] -->
+
 ### Read the Privacy Information
 
-1. Tap the **Docs** tab, then tap **Guides**.
-1. Under **About**, at the end of the list, tap **Privacy**.
+1. Tap the **Docs** tab, then tap **Guides**. In version 1.2.0 on Android and
+   iOS, tap **About** instead.
+1. Under **About**, tap **Privacy**.
 1. Read the privacy information. It is available without a network
    connection.
 
@@ -490,18 +625,23 @@ At the end of the privacy information, **Send Feedback** opens the feedback
 screen, **Contact Plain Text Office** opens the developer's website, and
 **Full Privacy Policy** opens the published policy in your browser.
 
+In version 1.2.0 on Android and iOS, **About** has **Privacy Policy** instead
+of **Privacy**. It opens the Bash Practice privacy policy on plaintxtoffice.com
+in your browser; the app no longer shows the privacy information itself. On
+Android, if no browser can open it, a message under **About** says so.
+
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/DocsScreen.kt [guideItems] -->
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/privacy/PrivacyScreen.kt [PrivacyScreen] -->
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/feedback/FeedbackIntents.kt [openContactPage] -->
-<!-- Verified from: platform/ios/bash-practice/Views/DocsView.swift [GuideList] -->
-<!-- Verified from: platform/ios/bash-practice/Views/PrivacyView.swift [PrivacyView] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/DocsScreen.kt [aboutItems, linkFailed] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/feedback/FeedbackIntents.kt [openPrivacyPolicy] -->
+<!-- Verified from: platform/ios/bash-practice/Views/DocsView.swift [AboutList] -->
 
 ### Reset Your Progress
 
 **Reset All Progress** clears every command you marked as learned and all your
 quiz answers, so you can start over. It cannot be undone.
 
-1. Tap the **Docs** tab, then tap **Guides**.
+1. Tap the **Docs** tab, then tap **Guides**. In version 1.2.0 on Android and
+   iOS, tap **About** instead.
 1. Under **About**, tap **Reset All Progress**.
 1. When the app asks **Reset all progress?**, tap **Reset All Progress** to
    confirm. To keep your progress, tap **Cancel** on Android. On iPhone and
@@ -512,7 +652,7 @@ fails, the app says so and your progress is unchanged.
 
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/DocsScreen.kt [ResetRow, ConfirmDialog, DocsRoute] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/CommandListViewModel.kt [reset] -->
-<!-- Verified from: platform/ios/bash-practice/Views/DocsView.swift [GuideList.resetRow, confirmationDialog] -->
+<!-- Verified from: platform/ios/bash-practice/Views/DocsView.swift [AboutList.resetRow, confirmationDialog] -->
 <!-- Verified from: platform/ios/bash-practice/Progress/ProgressStore.swift [reset] -->
 
 ## Settings and Preferences
@@ -537,8 +677,8 @@ actions.
 | --- | --- | --- |
 | **Home**, **Practice**, **Emulator**, **Docs** | Tab bar, or side rail on a wide Android window | Switch between the main screens |
 | **Practice**, **Emulator**, **Docs** cards | **Home** | Open that tab |
-| **Send Feedback** | **Home**; **About** under **Guides** in **Docs** | Opens the feedback screen |
-| **Commands** / **Guides** | **Docs**, at the top | Switches between the command library and the guides |
+| **Send Feedback** | **Home**; **About** under **Guides** in **Docs** (**About** in **Docs** in version 1.2.0) | Opens the feedback screen |
+| **Commands** / **Guides** | **Docs**, at the top | Switches between the command library and the guides; version 1.2.0 on Android and iOS adds **About** |
 | Search field | **Commands** in **Docs** | Filters commands by name, other spelling, or description |
 | Copy button | Command page, guides, quiz feedback | Copies the syntax or an example to the clipboard |
 | **Mark as Learned** | Command page | Marks or unmarks the command as learned |
@@ -552,8 +692,13 @@ actions.
 | **Run** | **Emulator** | Shows the recorded output of the example you typed |
 | **Try an Example** | **Emulator**, top right | Fills in a random example |
 | **Clear Screen** | **Emulator**, top right | Empties the emulator screen |
-| **Privacy** | **About** under **Guides** in **Docs** | Opens the privacy information |
-| **Reset All Progress** | **About** under **Guides** in **Docs** | Clears learned commands and quiz answers, after asking you to confirm |
+| **Privacy** | **About** under **Guides** in **Docs** (before version 1.2.0) | Opens the privacy information |
+| **Privacy Policy** | **About** in **Docs** (version 1.2.0, in place of **Privacy**) | Opens the privacy policy in your browser |
+| **Reset All Progress** | **About** under **Guides** in **Docs** (**About** in **Docs** in version 1.2.0) | Clears learned commands and quiz answers, after asking you to confirm |
+| **Unlock Premium** | **About** in **Docs** (version 1.2.0) | Opens the **Premium** screen |
+| **Unlock Advanced Topics** | End of **Practice**, with Standard (version 1.2.0) | Opens the **Premium** screen |
+| **Unlock for** | **Premium** screen (version 1.2.0) | Buys Premium at the price shown |
+| **Restore Purchases** | **Premium** screen (version 1.2.0) | Gets back a Premium purchase made with the same Apple Account on iOS, or the same Google account on Android |
 
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/home/HomeScreen.kt [FloatingTabBar, TabRail, HomeScreen] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/DocsScreen.kt [SegmentedControl, SearchField, guideItems] -->
@@ -566,6 +711,7 @@ actions.
 <!-- Verified from: platform/ios/bash-practice/Views/HomeView.swift [HomeView] -->
 <!-- Verified from: platform/ios/bash-practice/Views/EmulatorView.swift [EmulatorView] -->
 <!-- Verified from: platform/ios/bash-practice/Views/PipelineView.swift [PipelineView] -->
+<!-- Verified from: platform/ios/bash-practice/Views/UnlockView.swift [UnlockView] -->
 
 ## Your Data Files
 
@@ -587,7 +733,7 @@ To remove your learned commands and quiz answers, use **Reset All Progress**
 app's storage in Android Settings or uninstalling the app also removes them.
 Device backups may keep earlier copies. The app has no user-visible log files.
 
-<!-- Verified from: platform/android/app/src/main/res/values/strings.xml [privacy_removing_body] -->
+<!-- Verified from: dev-docs/website/privacy_page.md [What the app keeps on your device] -->
 <!-- Verified from: platform/android/app/src/main/AndroidManifest.xml [android:allowBackup] -->
 
 On iOS, the app saves learned commands and quiz answers in `progress.json` in
@@ -599,7 +745,6 @@ files from the device; earlier backups may still hold older copies.
 
 <!-- Verified from: platform/ios/bash-practice/Progress/ProgressFile.swift [load, corruptCopy, fileURL] -->
 <!-- Verified from: platform/ios/bash-practice/BashPracticeApp.swift [AppContent] -->
-<!-- Verified from: platform/ios/bash-practice/Views/PrivacyView.swift [PrivacyView] -->
 
 ## Troubleshooting
 
@@ -614,6 +759,12 @@ files from the device; earlier backups may still hold older copies.
 | **Couldn't save your answer** appears during a quiz. | The answer could not be recorded. | Tap **OK** and continue. That question's result was not recorded. |
 | **No email app was found. Use the contact page instead.** | No app on the Android device can open the feedback email. | Tap **Use the contact page instead**, or install an email app. |
 | **No app was found to open the link.** | No browser on the Android device can open the developer's website. | Install or enable a web browser, then try again. |
+| In iOS version 1.2.0, the **Premium** screen says **The App Store is not available right now.** | The app could not get the price from the App Store. The device may be offline. | Check the connection, then tap **Try Again**. The rest of the app works as before. |
+| In iOS version 1.2.0, **No Premium purchase was found for this Apple Account.** appears after **Restore Purchases**. | Premium was bought with another Apple Account, or not at all. | Sign in to the App Store with the Apple Account that bought Premium, then tap **Restore Purchases** again. |
+| In iOS version 1.2.0, **Your purchase could not be verified. Tap Restore Purchases to try again.** appears. | The App Store's record of the purchase failed the app's check, so Premium stays locked. | Tap **Restore Purchases**. |
+| In Android version 1.2.0, the **Premium** screen says **Google Play is not available right now.** | The app could not get the price from Google Play. The device may be offline, or Google Play may be missing or signed out. | Check the connection and that the Play Store app is signed in, then tap **Try Again**. The rest of the app works as before. |
+| In Android version 1.2.0, **No Premium purchase was found for this Google account.** appears after **Restore Purchases**. | Premium was bought with another Google account, or not at all. | Switch the Play Store app to the Google account that bought Premium, then tap **Restore Purchases** again. |
+| In Android version 1.2.0, **Your purchase could not be verified. Tap Restore Purchases to try again.** appears. | Google Play's record of the purchase failed the app's check, so Premium stays locked. | Tap **Restore Purchases**. |
 | On iOS, **Saved progress was reset** appears when the app opens. | The saved progress file could not be read, so the app kept it as `progress.corrupt.json` and started with empty progress. | Tap **OK**. Learned commands and quiz answers you add from now on are saved as usual. |
 
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/practice/PracticeScreen.kt [canStart, practice_nothing_to_review] -->
@@ -627,6 +778,9 @@ files from the device; earlier backups may still hold older copies.
 <!-- Verified from: platform/ios/bash-practice/Views/EmulatorView.swift [EntryView] -->
 <!-- Verified from: platform/ios/bash-practice/BashPracticeApp.swift [AppContent] -->
 <!-- Verified from: platform/ios/bash-practice/Progress/ProgressFile.swift [load] -->
+<!-- Verified from: platform/ios/bash-practice/Views/UnlockView.swift [purchaseRow] -->
+<!-- Verified from: platform/ios/bash-practice/Premium/Premium.swift [restore, PurchaseOutcome.notice] -->
+<!-- Verified from: platform/android/app/src/main/res/values/strings.xml [premium_store_unavailable, premium_notice_nothing, premium_notice_unverified] -->
 
 ## FAQ
 
@@ -636,18 +790,31 @@ No. The app does not run bash commands or connect to a shell or server. The
 **Emulator** shows recorded output for the examples in the app. Try commands
 for real in a terminal on Linux, macOS, or another system with bash.
 
-<!-- Verified from: platform/android/app/src/main/res/values/strings.xml [privacy_device_body] -->
+<!-- Verified from: dev-docs/website/privacy_page.md [Internet] -->
 
 ### Do I need an internet connection?
 
 No. The command library is included with the app, and answers are checked on the
 device. **Contact Plain Text Office**, **Use the contact page instead**, and
-**Full Privacy Policy** open your browser. **Send by email** on Android, and
+**Full Privacy Policy** (**Privacy Policy** in version 1.2.0) open your
+browser. **Send by email** on Android, and
 **Report a Problem** and **Suggest a Feature** on iOS, open your email app.
 
-<!-- Verified from: platform/android/app/src/main/AndroidManifest.xml [no INTERNET permission] -->
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/feedback/FeedbackIntents.kt [openContactPage, openFeedbackEmail] -->
+In iOS version 1.2.0, buying Premium or restoring a purchase needs a
+connection to the App Store. Once unlocked, Premium works without a
+connection.
+
+In Android version 1.2.0, buying Premium or restoring a purchase needs a
+connection to Google Play. Each time the app opens, it asks the Play Store app
+on the device whether Premium was bought; this has not been tested without a
+connection. Google's billing software, which is part of the app, uses the
+internet to reach Google. The app itself sends nothing to Plain Text Office.
+
+<!-- Verified from: platform/android/app/build.gradle.kts [libs.billing.ktx, which adds the INTERNET permission] -->
+<!-- Verified from: dev-docs/website/privacy_page.md [Internet, Purchases] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/feedback/FeedbackIntents.kt [openContactPage, openFeedbackEmail, openPrivacyPolicy] -->
 <!-- Verified from: platform/ios/bash-practice/Views/FeedbackView.swift [FeedbackView] -->
+<!-- Verified from: platform/ios/bash-practice/Premium/Premium.swift [Premium] -->
 
 ### Does capitalization matter in typed answers?
 
@@ -676,10 +843,13 @@ leaves when your accuracy for it reaches 70% or more.
 ### Does the app collect analytics or require an account?
 
 No. This version contains no developer-run analytics, advertising, or account
-service.
+service. In iOS version 1.2.0, Premium is sold through the App Store, which
+handles the purchase with your Apple Account; the developer receives no
+payment details. In Android version 1.2.0, Google Play handles the purchase
+with your Google account in the same way.
 
-<!-- Verified from: platform/android/app/src/main/res/values/strings.xml [privacy_services_body] -->
-<!-- Verified from: platform/ios/bash-practice/Views/PrivacyView.swift [PrivacyView] -->
+<!-- Verified from: dev-docs/website/privacy_page.md [Purchases, Crash reports] -->
+<!-- Verified from: platform/ios/bash-practice/Premium/Premium.swift [Premium] -->
 
 ## Feedback
 
@@ -690,8 +860,8 @@ screen in the app:
 
 | Platform | How to open feedback |
 | --- | --- |
-| Android | On the **Home** tab, tap **Send Feedback**. Or open **Docs**, tap **Guides**, and tap **Send Feedback** under **About**. In version 1.1.0, tap **More options** (three dots) at the top right of any tab, then **Send feedback**. |
-| iOS | On the **Home** tab, tap **Send Feedback**. Or open **Docs**, tap **Guides**, and tap **Send Feedback** under **About**. In version 1.0.0, tap **More options** on any tab, then **Send Feedback**. |
+| Android | On the **Home** tab, tap **Send Feedback**. Or open **Docs**, tap **Guides**, and tap **Send Feedback** under **About**; in version 1.2.0, tap **About** instead of **Guides**. In version 1.1.0, tap **More options** (three dots) at the top right of any tab, then **Send feedback**. |
+| iOS | On the **Home** tab, tap **Send Feedback**. Or open **Docs**, tap **Guides**, and tap **Send Feedback** under **About**; in version 1.2.0, tap **About** instead of **Guides**. In version 1.0.0, tap **More options** on any tab, then **Send Feedback**. |
 
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/home/HomeScreen.kt [FeedbackPill] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/DocsScreen.kt [guideItems] -->
@@ -730,15 +900,19 @@ and **Contact Plain Text Office** opens the contact page.
 
 | Term | Meaning |
 | --- | --- |
+| Advanced pack | The commands, pipeline questions, and guides that Premium adds in version 1.2.0 on Android and iOS. |
 | Also written as | Another spelling bash accepts for the same command, such as `.` for `source`. |
 | Emulator | The tab where you type an example from the app and see its recorded output. Nothing you type is run. |
 | Learned | A command you marked with **Mark as Learned**. |
 | Needs Review | Commands you missed at least once and answer correctly less than 70% of the time. |
 | Operator | Symbols such as `\|`, `>`, or `&&` that join commands or redirect their input and output. |
 | Pipeline | Commands joined with `\|` so that each one works on the output of the one before it. |
+| Premium | A one-time purchase, added in version 1.2.0 on Android and iOS, that adds the Advanced pack. |
 | Program | A command that is a separate file on the system, such as `grep`. |
 | Redirection | Sending a command's input or output to or from a file instead of the screen. |
 | Shell builtin | A command that is part of bash itself, such as `cd`. |
+| Shell keyword | A word with a special meaning in bash's grammar, such as `if` or `for`. Part of the Advanced pack. |
+| Standard | The app without Premium. |
 | Syntax | The pattern for running a command, with its common options. |
 
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/domain/Command.kt [CommandKind, Command] -->
