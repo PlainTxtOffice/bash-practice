@@ -55,11 +55,10 @@ device, and the app does not connect to a shell.
 - Type examples into the emulator to see their recorded output. Nothing you
   type is run.
 - Send a bug report or feature request from inside the app.
-- **Premium (paid, one-time purchase; released on iOS in version 1.2.0,
-  planned for Android):** adds the Advanced pack, with 32 more commands on
-  flow control, functions and arrays, script tools, and jobs and automation,
-  12 more pipeline tasks, and five more guides. Everything else is included
-  without it.
+- **Premium (paid, one-time purchase, from version 1.2.0):** adds the Advanced
+  pack, with 32 more commands on flow control, functions and arrays, script
+  tools, and jobs and automation, 12 more pipeline tasks, and five more guides.
+  Everything else is included without it.
 
 ## App Screenshot
 
@@ -80,7 +79,7 @@ The **Learn** tab and a quiz question in version 1.1.0 on Android.
 
 | Platform | Download | Notes |
 | --- | --- | --- |
-| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.bashpractice) | Version 1.1.0. Requires Android 8.0 or later. |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.bashpractice) | Version 1.2.0. Requires Android 8.0 or later. |
 | iOS | [App Store](https://apps.apple.com/app/id6837567763) | Version 1.2.0. Requires iOS 17 or later on iPhone or iPad. |
 
 ## User Manual
@@ -95,9 +94,9 @@ Send bug reports and feature requests to
 [contact page](https://plaintxtoffice.com/contact/), or in
 [GitHub Issues](https://github.com/PlainTxtOffice/bash-practice/issues). In the
 app, the feedback screen prepares an email to the same address, or to
-`support@plaintxtoffice.com` in version 1.1.0 and earlier. In Android 1.1.0,
-find **Send feedback** in **More options** (three dots) on any tab or under
-**About** in **Docs**. In iOS 1.2.0, **Send Feedback** is on **Home** and
+`support@plaintxtoffice.com` in version 1.1.0 and earlier. In version 1.2.0,
+**Send Feedback** is on **Home** and under **About** in **Docs**. In Android
+1.1.0, find **Send feedback** in **More options** (three dots) on any tab or
 under **About** in **Docs**.
 
 ## License

@@ -24,8 +24,8 @@ output.
 | Item | Details |
 | --- | --- |
 | Platform | Android phones and tablets; iPhone and iPad |
-| Interface | Four tabs for **Home**, **Practice**, **Emulator**, and **Docs** (in development; see below) |
-| Version | 1.2.0 on Android and iOS, which is not in Google Play or the App Store yet |
+| Interface | Four tabs for **Home**, **Practice**, **Emulator**, and **Docs** (from version 1.2.0; see below) |
+| Version | 1.2.0 on Android and iOS |
 
 <!-- Verified from: platform/android/app/build.gradle.kts [versionName, minSdk] -->
 <!-- Verified from: platform/ios/bash-practice.xcodeproj/project.pbxproj [MARKETING_VERSION, TARGETED_DEVICE_FAMILY] -->
@@ -39,15 +39,13 @@ checks your quiz answers on the device.
 
 <!-- Verified from: dev-docs/website/privacy_page.md [Internet] -->
 
-Version 1.2.0 on Android and iOS, which is not in Google Play or the App Store
-yet, adds a paid add-on named **Premium**. It is a one-time purchase, not a
-subscription, sold through Google Play on Android and the App Store on iOS. It
-adds an Advanced pack of 32 commands in four more categories
-(**Flow Control**, **Functions & Arrays**, **Script Tools**, and
+Version 1.2.0 on Android and iOS adds a paid add-on named **Premium**. It is a
+one-time purchase, not a subscription, sold through Google Play on Android and
+the App Store on iOS. It adds an Advanced pack of 32 commands in four more
+categories (**Flow Control**, **Functions & Arrays**, **Script Tools**, and
 **Jobs & Automation**), 12 more pipeline questions, and five more guides. The
 app without Premium is named **Standard**. Standard has the 68 commands and
-operators, 14 pipeline questions, and six guides described here. Premium is not
-in Google Play or the App Store yet, so it cannot be bought. See
+operators, 14 pipeline questions, and six guides described here. See
 [Unlock Premium](#unlock-premium).
 
 <!-- Verified from: platform/ios/bash-practice/advanced-commands.json -->
@@ -59,16 +57,13 @@ in Google Play or the App Store yet, so it cannot be bought. See
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/domain/Pipeline.kt [PipelineLibrary.advanced] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/domain/Premium.kt [PremiumProduct] -->
 
-### Interface in Development
+### Changes in Version 1.2.0
 
-This manual describes the interface that is in development for the next
-Android and iOS versions: the **Home**, **Practice**, **Emulator**, and
-**Docs** tabs. It is not in Google Play or the App Store yet.
+This manual describes version 1.2.0 on Android and iOS, with the **Home**,
+**Practice**, **Emulator**, and **Docs** tabs. Version 1.1.0 has the same
+command library, quizzes, and pipeline practice, arranged differently:
 
-The versions available now (1.1.0 on Android and iOS) have the same command
-library, quizzes, and pipeline practice, arranged differently:
-
-| In this manual | In the versions available now |
+| In this manual | In version 1.1.0 |
 | --- | --- |
 | **Home** tab | Not present; the app opens on the **Learn** tab |
 | **Commands** in the **Docs** tab | The **Learn** tab |
@@ -76,11 +71,11 @@ library, quizzes, and pipeline practice, arranged differently:
 | **Emulator** tab | **Practice Terminal** in the **Practice** tab (Android 1.1.0 and iOS 1.1.0) |
 | **Send Feedback** on **Home** and under **About** | **More options** (three dots) on each tab on Android; under **About** in **Docs** on Android and iOS |
 
-Those versions also have a **Progress** tab, which shows learned and quiz
-totals and holds **Reset All Progress**. The interface described here does not
-have that tab; **Reset All Progress** is under **About** in **Docs** >
-**Guides**. Commands you marked as learned and your quiz answers are kept. In
-those versions a pipeline round has 5 to 14 questions, and the length you
+Version 1.1.0 also has a **Progress** tab, which shows learned and quiz
+totals and holds **Reset All Progress**. Version 1.2.0 does not have that tab;
+**Reset All Progress** is under **About** in **Docs**. Commands you marked as
+learned and your quiz answers are kept when you update. In version 1.1.0 a
+pipeline round has 5 to 14 questions, and the length you
 choose is not kept after you close the app.
 
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/home/HomeScreen.kt [TabHost] -->
@@ -570,8 +565,8 @@ offer is lowered to the largest number available.
 
 ### Unlock Premium
 
-Premium comes with version 1.2.0 on Android and iOS, which is not in Google
-Play or the App Store yet. In that version, the **Premium** screen opens from:
+Premium comes with version 1.2.0 on Android and iOS. The **Premium** screen
+opens from:
 
 - **Unlock Premium** in **Docs**, **About**. Once Premium is unlocked, the row
   reads **Premium: Unlocked** and still opens the screen.
@@ -640,9 +635,8 @@ Android, if no browser can open it, a message under **About** says so.
 **Reset All Progress** clears every command you marked as learned and all your
 quiz answers, so you can start over. It cannot be undone.
 
-1. Tap the **Docs** tab, then tap **Guides**. In version 1.2.0 on Android and
-   iOS, tap **About** instead.
-1. Under **About**, tap **Reset All Progress**.
+1. Tap the **Docs** tab, then tap **About**.
+1. Tap **Reset All Progress**.
 1. When the app asks **Reset all progress?**, tap **Reset All Progress** to
    confirm. To keep your progress, tap **Cancel** on Android. On iPhone and
    iPad, tap **Cancel** if the prompt shows it, or tap outside the prompt.
@@ -860,8 +854,8 @@ screen in the app:
 
 | Platform | How to open feedback |
 | --- | --- |
-| Android | On the **Home** tab, tap **Send Feedback**. Or open **Docs**, tap **Guides**, and tap **Send Feedback** under **About**; in version 1.2.0, tap **About** instead of **Guides**. In version 1.1.0, tap **More options** (three dots) at the top right of any tab, then **Send feedback**. |
-| iOS | On the **Home** tab, tap **Send Feedback**. Or open **Docs**, tap **Guides**, and tap **Send Feedback** under **About**; in version 1.2.0, tap **About** instead of **Guides**. In version 1.0.0, tap **More options** on any tab, then **Send Feedback**. |
+| Android | On the **Home** tab, tap **Send Feedback**. Or open **Docs**, tap **About**, and tap **Send Feedback**. In version 1.1.0, tap **More options** (three dots) at the top right of any tab, then **Send feedback**. |
+| iOS | On the **Home** tab, tap **Send Feedback**. Or open **Docs**, tap **About**, and tap **Send Feedback**. In version 1.0.0, tap **More options** on any tab, then **Send Feedback**. |
 
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/home/HomeScreen.kt [FeedbackPill] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/DocsScreen.kt [guideItems] -->
