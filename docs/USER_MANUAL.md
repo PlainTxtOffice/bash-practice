@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-04
+last_updated: 2026-12-05
 version: 6.2.0
 product_versions:
   android: "1.2.0"
