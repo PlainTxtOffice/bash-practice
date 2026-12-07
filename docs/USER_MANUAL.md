@@ -1,9 +1,9 @@
 ---
-last_updated: 2026-12-05
-version: 6.2.0
+last_updated: 2026-12-07
+version: 6.4.1
 product_versions:
-  android: "1.2.0"
-  ios: "1.2.0"
+  android: "1.3.0"
+  ios: "1.3.0"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 ---
 
@@ -25,7 +25,7 @@ output.
 | --- | --- |
 | Platform | Android phones and tablets; iPhone and iPad |
 | Interface | Four tabs for **Home**, **Practice**, **Emulator**, and **Docs** (from version 1.2.0; see below) |
-| Version | 1.2.0 on Android and iOS |
+| Version | 1.3.0 on Android and iOS |
 
 <!-- Verified from: platform/android/app/build.gradle.kts [versionName, minSdk] -->
 <!-- Verified from: platform/ios/bash-practice.xcodeproj/project.pbxproj [MARKETING_VERSION, TARGETED_DEVICE_FAMILY] -->
@@ -73,7 +73,9 @@ command library, quizzes, and pipeline practice, arranged differently:
 
 Version 1.1.0 also has a **Progress** tab, which shows learned and quiz
 totals and holds **Reset All Progress**. Version 1.2.0 does not have that tab;
-**Reset All Progress** is under **About** in **Docs**. Commands you marked as
+**Reset All Progress** is under **About** in **Docs**. Version 1.3.0
+shows these totals again, on a **Progress** card on **Home**; see
+[View Your Progress](#view-your-progress). Commands you marked as
 learned and your quiz answers are kept when you update. In version 1.1.0 a
 pipeline round has 5 to 14 questions, and the length you
 choose is not kept after you close the app.
@@ -180,10 +182,13 @@ or end them. Each tab keeps its place while you use another one.
 
 The **Home** tab shows the app's name and three cards: **Practice**,
 **Emulator**, and **Docs**. Tap a card to open that tab. Below the cards,
-**Send Feedback** opens the feedback screen.
+**Send Feedback** opens the feedback screen. In version 1.3.0, a
+**Progress** card sits between the three cards and **Send Feedback**. It shows
+how many commands you have marked as learned and your quiz accuracy, and
+opens the **Progress** screen.
 
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/home/HomeScreen.kt [HomeScreen, DestinationCard, FeedbackPill] -->
-<!-- Verified from: platform/ios/bash-practice/Views/HomeView.swift [HomeView] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/home/HomeScreen.kt [HomeScreen, DestinationCard, ProgressCard, FeedbackPill] -->
+<!-- Verified from: platform/ios/bash-practice/Views/HomeView.swift [HomeView, ProgressCard] -->
 
 In **Docs**, tap **Commands** or **Guides** at the top to switch between the
 command library and the guides. Tap a command or a guide to open it. Use the
@@ -630,6 +635,39 @@ Android, if no browser can open it, a message under **About** says so.
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/feedback/FeedbackIntents.kt [openPrivacyPolicy] -->
 <!-- Verified from: platform/ios/bash-practice/Views/DocsView.swift [AboutList] -->
 
+### View Your Progress
+
+This section applies to version 1.3.0. Version 1.2.0 has no progress view.
+
+The **Progress** card on **Home** has a bar and two lines, such as **24 of 68
+commands learned** and **Quiz accuracy: 82%**. Before your first quiz answer,
+the second line says **No quiz answers yet**. The totals cover the commands
+you can use: the core commands with Standard, and the Advanced pack's
+commands as well with Premium. Pipeline rounds are not counted.
+
+1. Tap the **Home** tab.
+1. Tap the **Progress** card. The **Progress** screen opens.
+1. To return, tap the back button at the top left.
+
+The **Progress** screen has these parts:
+
+| Part | What it shows |
+| --- | --- |
+| **Overview** | The same bar, learned total, and quiz accuracy as the card |
+| **By Category** | A bar and a total, such as **3 of 4**, for each category. With Standard, the Advanced pack's categories are left out |
+| **Needs Review** | Each command that needs review, with a score such as **1 of 4 correct**, lowest accuracy first. Tap a command to open its page. With none, it says **No commands to review.** |
+| **Reset All Progress** | Clears your progress; see [Reset Your Progress](#reset-your-progress) |
+
+The card and the screen change as soon as you mark a command as learned,
+answer a quiz question, unlock Premium, or reset your progress.
+
+<!-- Verified from: platform/ios/bash-practice/Views/HomeView.swift [ProgressCard] -->
+<!-- Verified from: platform/ios/bash-practice/Views/ProgressScreen.swift [ProgressScreen] -->
+<!-- Verified from: platform/ios/bash-practice/Progress/ProgressSnapshot.swift [summary, categorySummaries, reviewCommands] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/home/HomeScreen.kt [ProgressCard] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/progress/ProgressScreen.kt [ProgressScreen] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/data/ProgressSummary.kt [progressSummary] -->
+
 ### Reset Your Progress
 
 **Reset All Progress** clears every command you marked as learned and all your
@@ -644,9 +682,17 @@ quiz answers, so you can start over. It cannot be undone.
 **Reset All Progress** is dimmed when there is nothing to clear. If the reset
 fails, the app says so and your progress is unchanged.
 
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/DocsScreen.kt [ResetRow, ConfirmDialog, DocsRoute] -->
+In version 1.3.0, **Reset All Progress** is also at the end of the
+**Progress** screen, which you open from the **Progress** card on **Home**.
+It works the same way in both places.
+
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/DocsScreen.kt [ConfirmDialog, DocsRoute] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/ui/ProgressViews.kt [ResetRow] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/progress/ProgressViewModel.kt [reset] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/feature/docs/CommandListViewModel.kt [reset] -->
-<!-- Verified from: platform/ios/bash-practice/Views/DocsView.swift [AboutList.resetRow, confirmationDialog] -->
+<!-- Verified from: platform/ios/bash-practice/Views/DocsView.swift [AboutList] -->
+<!-- Verified from: platform/ios/bash-practice/Views/ResetProgressCard.swift [ResetProgressCard] -->
+<!-- Verified from: platform/ios/bash-practice/Views/ProgressScreen.swift [ProgressScreen] -->
 <!-- Verified from: platform/ios/bash-practice/Progress/ProgressStore.swift [reset] -->
 
 ## Settings and Preferences
@@ -671,6 +717,7 @@ actions.
 | --- | --- | --- |
 | **Home**, **Practice**, **Emulator**, **Docs** | Tab bar, or side rail on a wide Android window | Switch between the main screens |
 | **Practice**, **Emulator**, **Docs** cards | **Home** | Open that tab |
+| **Progress** card | **Home** (version 1.3.0) | Opens the **Progress** screen |
 | **Send Feedback** | **Home**; **About** under **Guides** in **Docs** (**About** in **Docs** in version 1.2.0) | Opens the feedback screen |
 | **Commands** / **Guides** | **Docs**, at the top | Switches between the command library and the guides; version 1.2.0 on Android and iOS adds **About** |
 | Search field | **Commands** in **Docs** | Filters commands by name, other spelling, or description |
@@ -688,7 +735,7 @@ actions.
 | **Clear Screen** | **Emulator**, top right | Empties the emulator screen |
 | **Privacy** | **About** under **Guides** in **Docs** (before version 1.2.0) | Opens the privacy information |
 | **Privacy Policy** | **About** in **Docs** (version 1.2.0, in place of **Privacy**) | Opens the privacy policy in your browser |
-| **Reset All Progress** | **About** under **Guides** in **Docs** (**About** in **Docs** in version 1.2.0) | Clears learned commands and quiz answers, after asking you to confirm |
+| **Reset All Progress** | **About** under **Guides** in **Docs** (**About** in **Docs** in version 1.2.0); also the **Progress** screen in version 1.3.0 | Clears learned commands and quiz answers, after asking you to confirm |
 | **Unlock Premium** | **About** in **Docs** (version 1.2.0) | Opens the **Premium** screen |
 | **Unlock Advanced Topics** | End of **Practice**, with Standard (version 1.2.0) | Opens the **Premium** screen |
 | **Unlock for** | **Premium** screen (version 1.2.0) | Buys Premium at the price shown |
@@ -830,7 +877,8 @@ where to send their output. The command's page shows which kind each entry is.
 
 A command joins the **Needs Review** choice on the **Practice** tab after you
 miss it at least once and your correct answers for it fall below 70%. It
-leaves when your accuracy for it reaches 70% or more.
+leaves when your accuracy for it reaches 70% or more. In version 1.3.0,
+the **Progress** screen lists these commands under **Needs Review**.
 
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/bashpractice/data/CommandProgress.kt [needsReview] -->
 

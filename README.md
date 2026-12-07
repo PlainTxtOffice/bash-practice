@@ -1,11 +1,11 @@
-<!-- last_updated: 2026-12-04 -->
+<!-- last_updated: 2026-12-07 -->
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
 <p align="center">
-  <img src="assets/icons/icon-github-readme.svg" alt="Bash Practice icon: a white and green shebang, #!, on dark green" width="96">
+  <img src="assets/icons/icon-github-readme.svg" alt="BashPractice icon: a white and green shebang, #!, on dark green" width="96">
 </p>
 
-<h1 align="center">Bash Practice</h1>
+<h1 align="center">BashPractice</h1>
 
 <p align="center">
   An app that helps command-line beginners learn everyday bash commands and
@@ -24,7 +24,7 @@
 ## About
 
 Bash has a long list of commands, options, and symbols, and remembering which
-one does what takes practice. Bash Practice gives you a pocket reference of 68
+one does what takes practice. BashPractice gives you a pocket reference of 68
 common commands and operators, from getting help and working with files to
 text processing, pipes and redirection, processes, scripting, and networking,
 along with quizzes that check what you remember. Everything works on your
@@ -45,6 +45,9 @@ device, and the app does not connect to a shell.
 - Answer questions that describe what a command does or a task to get done,
   with typed answers checked case-sensitively, just as bash checks them.
 - See your score and the commands you missed at the end of each quiz.
+- Follow your progress from Home (version 1.3.0): a Progress card shows how
+  many commands you have learned and your quiz accuracy, and opens a screen
+  with progress by category and the commands that need review.
 - Practice pipelines: pick the pipeline that does a task, or build it by
   tapping commands into order.
 - Quiz yourself on the commands you miss most with the **Needs Review**
@@ -65,10 +68,10 @@ device, and the app does not connect to a shell.
 <!-- rumdl-disable MD033 -->
 <p align="center">
   <a href="platform/android/assets/screenshots/learn-tab.png">
-    <img src="platform/android/assets/screenshots/learn-tab.png" alt="Bash Practice on Android: the Learn tab listing Getting Help commands such as man, help, type, and which" width="280">
+    <img src="platform/android/assets/screenshots/learn-tab.png" alt="BashPractice on Android: the Learn tab listing Getting Help commands such as man, help, type, and which" width="280">
   </a>
   <a href="platform/android/assets/screenshots/quiz-answer.png">
-    <img src="platform/android/assets/screenshots/quiz-answer.png" alt="Bash Practice on Android: a multiple-choice quiz question answered incorrectly, showing find as the answer with an example" width="280">
+    <img src="platform/android/assets/screenshots/quiz-answer.png" alt="BashPractice on Android: a multiple-choice quiz question answered incorrectly, showing find as the answer with an example" width="280">
   </a>
 </p>
 <!-- rumdl-enable MD033 -->
@@ -79,8 +82,8 @@ The **Learn** tab and a quiz question in version 1.1.0 on Android.
 
 | Platform | Download | Notes |
 | --- | --- | --- |
-| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.bashpractice) | Version 1.2.0. Requires Android 8.0 or later. |
-| iOS | [App Store](https://apps.apple.com/app/id6837567763) | Version 1.2.0. Requires iOS 17 or later on iPhone or iPad. |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.bashpractice) | Version 1.3.0. Requires Android 8.0 or later. |
+| iOS | [App Store](https://apps.apple.com/app/id6837567763) | Version 1.3.0. Requires iOS 17 or later on iPhone or iPad. |
 
 ## User Manual
 
@@ -101,5 +104,5 @@ under **About** in **Docs**.
 
 ## License
 
-Bash Practice is proprietary software owned by Plain Text Office LLC. See
+BashPractice is proprietary software owned by Plain Text Office LLC. See
 [LICENSE](LICENSE) for the terms; all rights reserved.
